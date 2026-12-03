@@ -1,6 +1,6 @@
 name: Java CI with Gradle
 
-on: [push, pull_request]
+on: [ push, pull_request ]
 
 jobs:
   build:
@@ -27,3 +27,7 @@ jobs:
         # Для проектов на базе Selenide необходимо добавить параметр для запуска браузера
         # в headless режиме -Dselenide.headless=true, параметр --info должен остаться
         run: ./gradlew test --info
+               - name: Start SUT
+               run: java -jar ./artifacts/app-ibank-build-for-testers.jar -P:profile=test &
+                 - name: Wait for SUT
+                   run: sleep 10

@@ -14,7 +14,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.openqa.selenium.chrome.ChromeOptions;
 import java.util.HashMap;
 import java.util.Map;
-
+import org.junit.jupiter.api.Disabled;
 class MoneyTransferTest {
     DashboardPage dashboard;
 
@@ -80,6 +80,11 @@ class MoneyTransferTest {
         prefs.put("profile.password_manager_leak_detection", false);
         options.setExperimentalOption("prefs", prefs);
         options.addArguments("--incognito");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--no-sandbox");
+        if (System.getenv("CI") != null) {
+            options.addArguments("--headless=new");
+        }
         Configuration.browserCapabilities = options;
     }
 }
