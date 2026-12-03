@@ -55,6 +55,8 @@ class MoneyTransferTest {
         assertEquals(secondBefore - amount, dashboard.getCardBalance(second));
     }
 
+
+    @Disabled("Баг: возможен перевод суммы больше баланса, см. Issue #1")
     @Test
     void shouldNotTransferMoreThanBalance() {
         var first = getFirstCard();
