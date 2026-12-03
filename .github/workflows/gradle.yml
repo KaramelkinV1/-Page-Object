@@ -28,6 +28,3 @@ jobs:
         # в headless режиме -Dselenide.headless=true, параметр --info должен остаться
         run: ./gradlew test --info
                - name: Start SUT
-               run: java -jar ./artifacts/app-ibank-build-for-testers.jar -P:profile=test &
-                 - name: Wait for SUT
-                   run: sleep 10
