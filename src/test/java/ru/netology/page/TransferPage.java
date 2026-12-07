@@ -2,6 +2,8 @@ package ru.netology.page;
 
 import com.codeborne.selenide.SelenideElement;
 import ru.netology.data.DataHelper;
+
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 
@@ -15,7 +17,6 @@ public class TransferPage {
         amountField.shouldBe(visible);
     }
 
-    // 3) перевод с карты from на выбранную карту произвольной суммы
     public DashboardPage makeValidTransfer(String amount, DataHelper.CardInfo from) {
         makeTransfer(amount, from);
         return new DashboardPage();
@@ -28,6 +29,6 @@ public class TransferPage {
     }
 
     public void shouldShowError() {
-        errorNotification.shouldBe(visible);
+        errorNotification.shouldBe(visible).shouldHave(text("Ошибка"));
     }
 }
